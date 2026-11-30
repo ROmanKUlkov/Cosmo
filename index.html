@@ -1,0 +1,181 @@
+<<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaSpace — Путешествия будущего</title>
+    <link rel="stylesheet" href="body.css">
+</head>
+<body>
+    <!-- Анимированный космический фон -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Навигация -->
+    <header class="navbar">
+        <div class="logo">🚀 Nova<span>Space</span></div>
+        <nav>
+            <a href="#about">О проекте</a>
+            <a href="#destinations">Направления</a>
+            <a href="#calculator">Калькулятор</a>
+            <a href="#reviews">Отзывы</a>
+        </nav>
+        <button class="btn-glow" onclick="openModal()">Забронировать</button>
+    </header>
+
+    <!-- Главный экран (Hero) -->
+    <section class="hero">
+        <div class="hero-content reveal">
+            <span class="badge">✨ Новая эра туризма 2026</span>
+            <h1>Откройте Вселенную за пределами орбиты</h1>
+            <p>Комфортабельные орбитальные отели, экспедиции на Луну и туры к кольцам Сатурна. Ваше космическое приключение начинается здесь.</p>
+            <div class="hero-buttons">
+                <a href="#destinations" class="btn-primary">Выбрать тур</a>
+                <a href="#calculator" class="btn-secondary">Рассчитать полёт</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="planet-orbit">
+                <div class="planet"></div>
+                <div class="satellite">🛰️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция статистики -->
+    <section id="about" class="stats-section reveal">
+        <div class="stat-card">
+            <h2 class="counter" data-target="148">0</h2>
+            <p>Успешных запусков</p>
+        </div>
+        <div class="stat-card">
+            <h2 class="counter" data-target="1250">0</h2>
+            <p>Космических туристов</p>
+        </div>
+        <div class="stat-card">
+            <h2 class="counter" data-target="4">0</h2>
+            <p>Орбитальные станции</p>
+        </div>
+        <div class="stat-card">
+            <h2 class="counter" data-target="100">0</h2>
+            <p>% Безопасность полётов</p>
+        </div>
+    </section>
+
+    <!-- Каталог направлений с фильтрацией -->
+    <section id="destinations" class="destinations">
+        <h2 class="section-title reveal">Популярные направления</h2>
+        <div class="filters reveal">
+            <button class="filter-btn active" data-filter="all">Все туры</button>
+            <button class="filter-btn" data-filter="orbit">Орбита</button>
+            <button class="filter-btn" data-filter="planet">Планеты и спутники</button>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card reveal" data-category="orbit">
+                <div class="card-icon">🛸</div>
+                <h3>Отель «Аврора»</h3>
+                <p>3 дня на низкой околоземной орбите с панорамным видом на северное сияние и рассветы каждые 90 минут.</p>
+                <div class="card-footer">
+                    <span class="price">$45 000</span>
+                    <button class="btn-small" onclick="openModal('Отель «Аврора»')">Выбрать</button>
+                </div>
+            </div>
+
+            <div class="card reveal" data-category="planet">
+                <div class="card-icon">🌕</div>
+                <h3>Лунный экспресс</h3>
+                <p>7-дневная экспедиция в Море Спокойствия. Прогулки в условиях низкой гравитации и посещение лунной базы.</p>
+                <div class="card-footer">
+                    <span class="price">$120 000</span>
+                    <button class="btn-small" onclick="openModal('Лунный экспресс')">Выбрать</button>
+                </div>
+            </div>
+
+            <div class="card reveal" data-category="planet">
+                <div class="card-icon">🔴</div>
+                <h3>Колония Марс-1</h3>
+                <p>Научно-туристическая миссия на Красную планету. Исследование каньонов и проживание в купольном биоме.</p>
+                <div class="card-footer">
+                    <span class="price">$350 000</span>
+                    <button class="btn-small" onclick="openModal('Колония Марс-1')">Выбрать</button>
+                </div>
+            </div>
+
+            <div class="card reveal" data-category="orbit">
+                <div class="card-icon">🌌</div>
+                <h3>Выход в открытый космос</h3>
+                <p>Незабываемый 2-часовой выход в скафандре нового поколения за пределы шлюза станции под контролем инструктора.</p>
+                <div class="card-footer">
+                    <span class="price">$75 000</span>
+                    <button class="btn-small" onclick="openModal('Выход в открытый космос')">Выбрать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Интерактивный калькулятор -->
+    <section id="calculator" class="calc-section reveal">
+        <div class="calc-box">
+            <h2>Калькулятор стоимости экспедиции</h2>
+            <div class="calc-controls">
+                <label>
+                    Направление:
+                    <select id="dest-select">
+                        <option value="45000">Отель «Аврора» ($45 000)</option>
+                        <option value="75000">Открытый космос ($75 000)</option>
+                        <option value="120000">Лунный экспресс ($120 000)</option>
+                        <option value="350000">Колония Марс-1 ($350 000)</option>
+                    </select>
+                </label>
+
+                <label>
+                    Количество пассажиров: <span id="passengers-val">1</span>
+                    <input type="range" id="passengers" min="1" max="5" value="1">
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="vip-cabin">
+                    VIP-каюта с панорамным куполом (+$15 000)
+                </label>
+            </div>
+            <div class="calc-result">
+                Итоговая стоимость: <strong id="total-price">$45 000</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="reviews reveal">
+        <h2 class="section-title">Впечатления первых туристов</h2>
+        <div class="review-slider">
+            <p id="review-text">«Увидеть Землю целиком из иллюминатора — это чувство невозможно описать словами. Полёт прошёл идеально мягко!»</p>
+            <h4 id="review-author">— Елена Соколова, рейс №104</h4>
+            <div class="slider-dots">
+                <span class="dot active" onclick="setReview(0)"></span>
+                <span class="dot" onclick="setReview(1)"></span>
+                <span class="dot" onclick="setReview(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 NovaSpace Travel. Учебный проект на HTML, CSS и JavaScript.</p>
+    </footer>
+
+    <!-- Модальное окно заявки -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3>Бронирование полёта</h3>
+            <p id="selected-tour">Выберите ваш космический маршрут</p>
+            <form onsubmit="submitForm(event)">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="email" placeholder="Ваш Email" required>
+                <button type="submit" class="btn-primary">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
